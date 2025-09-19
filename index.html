@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cobra Dashboard</title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="light-theme">
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-rocket"></i>
+                <h2>Cobra Dashboard</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="menu-item active" data-page="dashboard"><a href="#"><i class="fas fa-home"></i>Dashboard</a></li>
+                <li class="menu-item" data-page="crm"><a href="#"><i class="fas fa-handshake"></i>CRM</a></li>
+                <li class="menu-item" data-page="analytics"><a href="#"><i class="fas fa-chart-pie"></i>Analytics</a></li>
+                <li class="menu-item" data-page="users"><a href="#"><i class="fas fa-users"></i>Users</a></li>
+                <li class="menu-item" data-page="products"><a href="#"><i class="fas fa-box"></i>Products</a></li>
+                <li class="menu-item" data-page="mail"><a href="#"><i class="fas fa-envelope-open-text"></i>Mail</a></li>
+                <li class="menu-item" data-page="tasks"><a href="#"><i class="fas fa-tasks"></i>Tasks</a></li>
+                <li class="menu-item" data-page="invoices"><a href="#"><i class="fas fa-file-invoice-dollar"></i>Invoices</a></li>
+                <li class="menu-item" data-page="settings"><a href="#"><i class="fas fa-cog"></i>Settings</a></li>
+                <li class="menu-item logout"><a href="#"><i class="fas fa-sign-out-alt"></i>Logout</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <div class="search-box">
+                    <input type="text" placeholder="Search...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="header-icons">
+                    <div class="theme-toggle" title="Toggle Theme">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <div class="notifications-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count">7</span>
+                    </div>
+                    <div class="user-profile">
+                        <img src="https://via.placeholder.com/50" alt="User Avatar">
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-content" id="dashboard-page">
+                <section class="dashboard-stats">
+                    <div class="stat-card users-card" data-modal="users-modal">
+                        <div class="card-icon"><i class="fas fa-user-plus"></i></div>
+                        <h3>New Users</h3>
+                        <p>12,456</p>
+                    </div>
+                    <div class="stat-card sales-card" data-modal="sales-modal">
+                        <div class="card-icon"><i class="fas fa-dollar-sign"></i></div>
+                        <h3>Total Sales</h3>
+                        <p>$98,123</p>
+                    </div>
+                    <div class="stat-card orders-card" data-modal="orders-modal">
+                        <div class="card-icon"><i class="fas fa-box-open"></i></div>
+                        <h3>Pending Orders</h3>
+                        <p>2,890</p>
+                    </div>
+                    <div class="stat-card revenue-card" data-modal="revenue-modal">
+                        <div class="card-icon"><i class="fas fa-wallet"></i></div>
+                        <h3>Total Revenue</h3>
+                        <p>$210,500</p>
+                    </div>
+                </section>
+
+                <section class="quick-overview">
+                    <div class="recent-users">
+                        <h2>Recent Users</h2>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Joined</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="recent-activity">
+                        <h2>Recent Activity</h2>
+                        <div class="activity-timeline">
+                            </div>
+                    </div>
+                </section>
+
+                <section class="latest-reports">
+                    <h2>Latest Financial Reports</h2>
+                    <div class="report-grid">
+                        <div class="report-card">
+                            <i class="fas fa-file-alt"></i>
+                            <h4>Quarterly Report Q3</h4>
+                            <p>Analysis of Q3 revenue and expenses.</p>
+                            <a href="#" class="btn btn-primary">View Report</a>
+                        </div>
+                        <div class="report-card">
+                            <i class="fas fa-file-chart-pie"></i>
+                            <h4>Annual Budget 2024</h4>
+                            <p>Detailed breakdown of annual financial plan.</p>
+                            <a href="#" class="btn btn-secondary">Download PDF</a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="page-content hidden" id="crm-page">
+                <section class="crm-panel">
+                    <h2>Customer Relationship Management</h2>
+                    <p class="subtitle">Manage and track your client relationships efficiently.</p>
+                    <div class="crm-controls">
+                        <button class="btn btn-primary" id="add-client-btn"><i class="fas fa-plus"></i> Add New Client</button>
+                        <div class="search-container">
+                             <input type="text" id="crm-search" placeholder="Search clients...">
+                             <i class="fas fa-search"></i>
+                        </div>
+                    </div>
+                    <div class="client-list-container">
+                        <table id="client-table">
+                            <thead>
+                                <tr>
+                                    <th>Client ID</th>
+                                    <th>Company</th>
+                                    <th>Contact Person</th>
+                                    <th>Email</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <div class="page-content hidden" id="analytics-page">
+                <section class="advanced-analytics">
+                    <h2>Performance Analytics</h2>
+                    <p class="subtitle">Visual representation of key performance indicators and trends.</p>
+                    <div class="analytics-grid">
+                        <div class="chart-card large-chart">
+                            <h3>Quarterly Sales</h3>
+                            <canvas id="quarterlySalesChart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <h3>User Demographics</h3>
+                            <canvas id="demographicsChart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Traffic Sources</h3>
+                            <canvas id="trafficChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+                <section class="key-metrics">
+                    <h2>Key Performance Indicators (KPIs)</h2>
+                    <div class="kpi-grid">
+                        <div class="kpi-item">
+                            <h4>Conversion Rate</h4>
+                            <p class="kpi-value">3.5%</p>
+                        </div>
+                        <div class="kpi-item">
+                            <h4>Average Order Value</h4>
+                            <p class="kpi-value">$55.30</p>
+                        </div>
+                        <div class="kpi-item">
+                            <h4>Customer Lifetime Value</h4>
+                            <p class="kpi-value">$350.75</p>
+                        </div>
+                        <div class="kpi-item">
+                            <h4>New Subscribers</h4>
+                            <p class="kpi-value">1,200</p>
+                        </div>
+                        <div class="kpi-item">
+                            <h4>Support Tickets</h4>
+                            <p class="kpi-value">45</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="page-content hidden" id="users-page">
+                <section class="all-users">
+                    <h2>User Accounts</h2>
+                    <p class="subtitle">A comprehensive list of all active and pending user accounts.</p>
+                    <div class="table-container">
+                        <table id="all-users-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Joined</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                </tbody>
+                        </table>
+                    </div>
+                    <div class="loading-indicator hidden">
+                        <i class="fas fa-spinner fa-spin"></i> Loading more users...
+                    </div>
+                </section>
+            </div>
+
+            <div class="page-content hidden" id="products-page">
+                <section class="products-grid">
+                    <h2>Product Catalog</h2>
+                    <p class="subtitle">Manage product inventory, pricing, and details.</p>
+                    <div class="product-cards-container">
+                        </div>
+                </section>
+            </div>
+
+            <div class="page-content hidden" id="mail-page">
+                <section class="mail-panel">
+                    <div class="mail-sidebar">
+                        <button class="btn btn-primary compose-btn"><i class="fas fa-plus"></i> Compose</button>
+                        <ul class="mail-folders">
+                            <li class="active"><i class="fas fa-inbox"></i> Inbox <span class="badge"></span></li>
+                            <li><i class="fas fa-paper-plane"></i> Sent</li>
+                            <li><i class="fas fa-star"></i> Starred</li>
+                            <li><i class="fas fa-trash-alt"></i> Trash</li>
+                        </ul>
+                    </div>
+                    <div class="mail-list">
+                        <div class="mail-list-header">
+                            <h3>Inbox</h3>
+                            <div class="mail-list-actions">
+                                <button class="action-btn"><i class="fas fa-sync-alt"></i></button>
+                                <button class="action-btn"><i class="fas fa-ellipsis-v"></i></button>
+                            </div>
+                        </div>
+                        <div class="mail-list-container">
+                            </div>
+                    </div>
+                    <div class="mail-details hidden">
+                        <div class="mail-details-header">
+                            <button class="btn btn-secondary back-to-list-btn"><i class="fas fa-arrow-left"></i> Back</button>
+                            <h4>Message Subject</h4>
+                            <div class="mail-actions">
+                                <button class="action-btn"><i class="fas fa-trash-alt"></i></button>
+                                <button class="action-btn"><i class="fas fa-reply"></i></button>
+                                <button class="action-btn"><i class="fas fa-forward"></i></button>
+                            </div>
+                        </div>
+                        <div class="mail-details-content">
+                            </div>
+                    </div>
+                    <div class="mail-composer hidden">
+                        <div class="composer-header">
+                            <h4>New Message</h4>
+                        </div>
+                        <div class="composer-body">
+                            <div class="form-group">
+                                <label for="mail-to">To</label>
+                                <input type="email" id="mail-to" placeholder="Recipient(s)" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="mail-subject">Subject</label>
+                                <input type="text" id="mail-subject" placeholder="Message Subject" required>
+                            </div>
+                            <div class="form-group">
+                                <textarea id="mail-body" rows="15" placeholder="Write your message..."></textarea>
+                            </div>
+                            <button class="btn btn-primary send-btn"><i class="fas fa-paper-plane"></i> Send</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="page-content hidden" id="tasks-page">
+                <section class="tasks-list-section">
+                    <h2>Project Tasks</h2>
+                    <p class="subtitle">Track and manage project tasks and their progress.</p>
+                    <div class="task-card-grid">
+                        </div>
+                </section>
+            </div>
+
+            <div class="page-content hidden" id="invoices-page">
+                <section class="invoices-section">
+                    <h2>Recent Invoices</h2>
+                    <p class="subtitle">View and manage all financial invoices.</p>
+                    <div class="invoice-table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Invoice ID</th>
+                                    <th>Customer Name</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Issue Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="invoice-table-body">
+                                </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <div class="page-content hidden" id="settings-page">
+                <section class="settings-form">
+                    <h2>System Settings</h2>
+                    <p class="subtitle">Configure application preferences and features.</p>
+                    <div class="setting-group">
+                        <h3>General</h3>
+                        <div class="setting-item">
+                            <label for="site-name">Site Name</label>
+                            <input type="text" id="site-name" value="Cobra Dashboard">
+                        </div>
+                        <div class="setting-item">
+                            <label for="currency-select">Currency</label>
+                            <select id="currency-select">
+                                <option value="USD">USD ($)</option>
+                                <option value="EUR">EUR (€)</option>
+                                <option value="EGP">EGP (ج.م)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="setting-group">
+                        <h3>Notifications</h3>
+                        <div class="setting-item">
+                            <label for="email-notifications-toggle">Email Notifications</label>
+                            <label class="switch">
+                                <input type="checkbox" checked id="email-notifications-toggle">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label for="push-notifications-toggle">Push Notifications</label>
+                            <label class="switch">
+                                <input type="checkbox" id="push-notifications-toggle">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary save-settings-btn">Save Settings</button>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div id="generalModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div id="modal-details"></div>
+        </div>
+    </div>
+    <div class="notifications-dropdown">
+        <h4>Notifications</h4>
+        <div class="notifications-list"></div>
+    </div>
+
+    <script src="JS/main.js"></script>
+</body>
+</html>
